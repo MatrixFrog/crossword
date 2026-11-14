@@ -8,7 +8,7 @@ pub(crate) fn checksum_region(base: &[u8], input_checksum: u16) -> u16 {
         if checksum & 0x0001_u16 != 0 {
             checksum = (checksum >> 1) + 0x8000
         } else {
-            checksum = checksum >> 1;
+            checksum >>= 1;
         }
         checksum = checksum.overflowing_add(byte as u16).0;
     }

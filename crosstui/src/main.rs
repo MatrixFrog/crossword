@@ -103,12 +103,11 @@ impl App {
             KeyCode::Delete => self.puzzle.erase_letter(),
             KeyCode::Tab => self.puzzle.advance_cursor_to_next_word(),
             KeyCode::Char(' ') => self.puzzle.swap_cursor_direction(),
-            KeyCode::Char(letter) => {
-                if letter.is_ascii_alphabetic() {
+            KeyCode::Char(letter)
+                if letter.is_ascii_alphabetic() => {
                     self.puzzle.add_letter(letter);
                     self.puzzle.move_cursor_to_next_empty_in_current_word();
                 }
-            }
             _ => {}
         }
     }

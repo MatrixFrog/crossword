@@ -258,20 +258,19 @@ impl Scanner {
 
     /// Consume the next two bytes and return them as a `u16`, interpreted as little-endian.
     fn parse_short(&mut self) -> Result<u16, Error> {
-        if let Some(b1) = self.data.get(self.cursor) {
-            if let Some(b2) = self.data.get(self.cursor + 1) {
+        if let Some(b1) = self.data.get(self.cursor)
+            && let Some(b2) = self.data.get(self.cursor + 1) {
                 self.cursor += 2;
                 return Ok((*b2 as u16) << 8 | (*b1 as u16));
             }
-        }
         Err(Error::EofError(self.cursor))
     }
 
     /// Take the next `expected.len()` bytes, if they match `expected`.
     fn take_exact(&mut self, expected: &[u8]) -> Result<(), Error> {
         for (i, expected_byte) in expected.iter().enumerate() {
-            if let Some(b) = self.data.get(self.cursor + i) {
-                if b != expected_byte {
+            if let Some(b) = self.data.get(self.cursor + i)
+                && b != expected_byte {
                     return Err(Error::ParseError(format!(
                         "Expected byte 0x{:X} at position 0x{:X} but got 0x{:X}",
                         expected_byte,
@@ -279,7 +278,6 @@ impl Scanner {
                         b
                     )));
                 }
-            }
         }
         self.cursor += expected.len();
         Ok(())
